@@ -1,0 +1,24 @@
+# Slide data and local storage (large, re-downloadable)
+data/
+s3-storage/
+test_output/
+
+# Local tools
+rclone-v1.76.0-windows-amd64/
+rclone.zip
+
+# Personal notes
+LEARNING_LOG.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.db
+
+# Node / Next.js
+node_modules/
+.next/
+frontend/.env.local
+*.tsbuildinfo
+next-env.d.ts
