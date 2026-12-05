@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pillow
+wsidicom
+s3fs
+universal-pathlib
