@@ -16,6 +16,7 @@ defaults match the local rclone S3 server.
 Run from the project root:  python scripts/upload_slides.py
 """
 import os
+import time
 from pathlib import Path
 
 import s3fs
@@ -46,6 +47,17 @@ def main() -> None:
         client_kwargs={"endpoint_url": S3_ENDPOINT},
     )
 
+    # Wait until the storage server answers (it may still be starting, e.g. in Docker Compose).
+    for attempt in range(30):
+        try:
+            fs.ls("")
+            break
+        except Exception:
+            print(f"Waiting for S3 at {S3_ENDPOINT} ...")
+            time.sleep(2)
+    else:
+        raise SystemExit(f"S3 storage at {S3_ENDPOINT} is not reachable")
+
     # Create the bucket once; skip if it already exists.
     if fs.exists(S3_BUCKET):
         print(f"Bucket '{S3_BUCKET}' already exists")
@@ -63,9 +75,15 @@ def main() -> None:
     for slide_dir in slide_dirs:
         files = sorted(f for f in dicom_files if f.parent == slide_dir)
         total_mb = sum(f.stat().st_size for f in files) / 1e6
-        print(f"Uploading {slide_dir.name}: {len(files)} files, {total_mb:.1f} MB")
+        uploaded = 0
         for f in files:
-            fs.put(str(f), f"{S3_BUCKET}/{slide_dir.name}/{f.name}")
+            key = f"{S3_BUCKET}/{slide_dir.name}/{f.name}"
+            # Skip objects that are already stored with the same size, so re-runs are fast.
+            if fs.exists(key) and fs.size(key) == f.stat().st_size:
+                continue
+            fs.put(str(f), key)
+            uploaded += 1
+        print(f"{slide_dir.name}: {len(files)} files, {total_mb:.1f} MB ({uploaded} uploaded, {len(files) - uploaded} already stored)")
 
     print("Done. Slides in the bucket:")
     for slide_dir in slide_dirs:

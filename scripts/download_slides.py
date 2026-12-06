@@ -10,6 +10,7 @@ reader finds all pyramid levels of a slide by looking in the same folder.
 Slides that are already unpacked are skipped, so the script can be re-run.
 Run from the project root:  python scripts/download_slides.py
 """
+import os
 import shutil
 import sys
 import time
@@ -18,7 +19,7 @@ import zipfile
 from pathlib import Path
 
 BASE_URL = "https://openslide.cs.cmu.edu/download/openslide-testdata/DICOM/"
-DATA_DIR = Path("data")
+DATA_DIR = Path(os.getenv("DATA_DIR", "data"))
 
 # All slides listed on the test data page (as of Nov 2026).
 SLIDES = [

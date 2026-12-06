@@ -1,0 +1,5 @@
+# Keep Linux line endings in the repository (Docker containers run Linux)
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.jpg binary
