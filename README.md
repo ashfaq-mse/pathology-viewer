@@ -11,7 +11,7 @@ All 12 DICOM slides from the [OpenSlide test data](https://openslide.cs.cmu.edu/
 Requirements: Docker with Docker Compose.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/ashfaq-mse/pathology-viewer.git
 cd pathology-viewer
 docker compose up --build
 ```
