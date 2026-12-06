@@ -1,6 +1,6 @@
-fastapi
-uvicorn
-pillow
-wsidicom
-s3fs
-universal-pathlib
+fastapi==0.162.4
+uvicorn==0.54.0
+pillow==12.2.0
+wsidicom==0.36.1
+s3fs==2026.9.0
+universal-pathlib==0.3.11
